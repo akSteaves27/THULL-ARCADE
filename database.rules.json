@@ -1,0 +1,31 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "rooms": {
+      "$roomCode": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".validate": "$roomCode.matches(/^[A-Z]{6}$/)",
+
+        "players": {
+          "$playerId": {
+            ".validate": "newData.hasChildren(['playerName', 'timestamp'])",
+
+            "playerName": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+            },
+            "timestamp": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+
+        "gameState": {
+          ".validate": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thullu Grand Tournament</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="landing-screen" class="container-panel landscape-dashboard cinematic-fade-in">
+        <header class="dashboard-navbar">
+            <div class= "nav-brand">
+                <span class="crown-icon">👑</span>THULL ARCADE 
+            </div>
+            <nav class="nav-links">
+                <button id="dev-forge-nav-btn" class="nav-item-btn forge-glow-trigger">Developer Forge</button>
+            </nav>
+        </header>
+
+        <div class="dashboard-content-split">
+            <div class="content-wing left-wing">
+                <div class="rules-card-box visual-tilt-card">
+                    <h3 id="rules-anchor">📜OFFICIAL ACADEMY TOURNAMENT RULES</h3>
+                    <div class="rules-scroll-zone">
+                        <ol>
+                            <li><strong>Table Capacity:</strong> Exactly 4 players complete a combat rotation matrix.</li>
+                            <li><strong>Hand Distribution:</strong> Each player is dealt exactly 13 cards out of a standard 52-card deck.</li>
+                            <li><strong>Rank Hierarchy:</strong> King (K) > Queen (Q) > Jack (J) > 10 > 9 > 8 > 7 > 6 > 5 > 4 > 3 > 2 > Ace (14). <em>(Note: Ace is the highest card!)</em></li>
+                            <li><strong>Suit Domains:</strong> Spades (♠), Hearts (♥), Diamonds (♦), Clubs (♣).</li>
+                            <li><strong>Opening Gambit:</strong> The player dealt the <strong>Ace of Spades (14♠)</strong> must lead the first round. A random seat order configuration is generated and preserved across tricks.</li>
+                            <li><strong>Elimination Goal:</strong> The absolute winner is the first player to successfully discard all 13 cards from their hand.</li>
+                            <li><strong>Following Suit:</strong> You must present a card matching the leading suit of the current trick if you hold one.</li>
+                            <li><strong>Trick Clearing:</strong> If all players successfully follow suit, the cards are discarded into oblivion, and the highest ranking card holder leads the next trick sequence.</li>
+                            <li><strong>The Rule of Thullu:</strong> If you cannot follow suit, you must throw any card from your hand. You default on the trick, forcing the player holding the highest lead card to pick up all cards currently on the table!</li>
+                            <li><strong>Rule 10 (The Last Stand Trick):</strong> If you play your final card, but it wins the trick, your hand isn't empty yet! You must draw a random card from the player holding the largest hand to continue fighting.</li>
+                            <li><strong>15-Second Blitz:</strong> You have exactly 15 seconds to make a move. If the timer expires, an automated fallback algorithm will auto-play a legal card or execute a random Thullu payload for you.</li>
+                            <li><strong>First Round Grace:</strong> If a Thullu is triggered during the very first round of the game, the table cards are safely discarded rather than picked up, and the Ace of Spades holder leads Round 2.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-wing right-wing">
+                <div class="arena-overview-card visual-tilt-card">
+                    <h1 class="game-title high-fidelity-text">THULL</h1>
+                    <p class="game-subtitle kinetic-sub">The Ultimate Card Elimination Arena</p>
+                    <div class="arena-blurb">
+                        Four players. Thirteen cards. Zero margin for error. Thullu is an intense multiplayer trick-avoidance arena where your only goal is total hand elimination. Follow the suit target flawlessly, read your opponents' hidden strategies, and exploit the brutal
+                         rules of the table to force your rivals down while you secure your victory. </div>
+                    <div class="btn-glow-wrapper">
+                        <button id="enter-game-btn" class="btn btn-gold action-pulse premium-launch-btn">
+                            <span class="btn-shimmer"></span>
+                            ⚔️ Enter Arcade Arena
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="register-screen" class="container-panel landscape-dashboard hidden">
+        <header class="dashboard-navbar">
+            <div class="nav-brand">🔐 SECURITY REGISTRATION SYSTEM</div>
+        </header>
+
+        <div class="dashboard-content-split" style="justify-content: center; align-items: center;">
+            <div class="arena-overview-card visual-tilt-card" style="width: 85%; max-width: 440px; padding: 30px; background: rgba(10, 11, 14, 0.75);">
+                <h1 class="game-title high-fidelity-text" style="font-size: 2.2rem;">LOBBY SIGN-IN</h1>
+                <p class="game-subtitle kinetic-sub" style="margin-bottom: 25px;">Claim a seat at the table matrix</p>
+                
+                <div class="input-form-group">
+                    <input type="text" id="username" placeholder="Enter Player Name..." maxlength="12">
+                    <button id="create-room-btn" class="btn btn-primary">♣ Create New Table</button>
+                    
+                    <div class="separator-line"><span>OR MATCH SYSTEM</span></div>
+                    
+                    <input type="text" id="room-id-input" placeholder="Enter 6-Letter Room Code..." maxlength="6" style="text-transform: uppercase;">
+                    <button id="join-btn" class="btn btn-success">♦ Join Table Code</button>
+                    
+                    <button id="reg-back-btn" class="btn btn-danger" style="margin-top: 15px; background: rgba(255, 23, 68, 0.1); border: 1px solid var(--neon-red); color: #fff;">✕ Cancel & Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="lobby-screen" class="container-panel hidden">
+        <h2>Game Lobby</h2>
+        <h1 id="display-room-id">ROOM CODE: ------</h1>
+        
+        <div class="lobby-status-card">
+            <p>Waiting for participants (<span id="count-lbl">0</span> / 4 sitting down)...</p>
+            <ul id="player-list"></ul>
+        </div>
+
+        <div id="leader-controls" class="hidden">
+            <p class="leader-notice">👑 You are Table Leader. Waiting for 4 real players to unlock launch sequence:</p>
+            <button id="start-bot-btn" class="btn btn-gold" disabled>⚔️ Launch Match Engine</button>
+        </div>
+        
+        <button id="leave-room-btn" class="btn btn-danger">✕ Abandon Table</button>
+    </div>
+
+    <div id="game-screen" class="container-panel wide-theatre hidden">
+        <div class="game-top-bar">
+            <div id="turn-indicator">WAITING FOR ROTATION...</div>
+            <button id="in-game-leave-btn" class="btn btn-danger compact">✕ Leave Game</button>
+        </div>
+
+        <div class="timer-track-bar">
+            <div id="timer-progress-fluid"></div>
+        </div>
+
+        <div id="table-info">
+            Suit Target: <span id="info-suit">None</span> | Highest Trick Value: <span id="info-val">None</span>
+        </div>
+        
+        <div class="poker-table-canvas">
+            <div class="player-slot position-top">
+                <div class="player-badge">Empty Seat</div>
+                <div class="card-back-count-tray" id="top-cards-count"></div>
+            </div>
+
+            <div class="player-slot position-left">
+                <div class="player-badge">Empty Seat</div>
+                <div class="card-back-count-tray" id="left-cards-count"></div>
+            </div>
+
+            <div id="center-table">
+                <div class="mat-label">CURRENT TRICK LAYOUT</div>
+                <div id="played-cards-zone"></div>
+            </div>
+
+            <div class="player-slot position-right">
+                <div class="player-badge">Empty Seat</div>
+                <div class="card-back-count-tray" id="right-cards-count"></div>
+            </div>
+
+            <div class="player-slot position-bottom">
+                <div class="player-badge profile-user">👤 You (<span id="hand-count">0</span> / 13 Combat Cards)</div>
+                <div id="my-cards" class="user-cards-scroll-deck"></div>
+            </div>
+        </div>
+
+        <div id="rule10-alert" class="hidden"></div>
+    </div>
+
+    <div id="results-screen" class="container-panel hidden">
+        <h1 class="gold-glow-text">🏆 TOURNAMENT CONCLUDED</h1>
+        <div id="podium-ranking-board"></div>
+        <button id="return-main-menu-btn" class="btn btn-primary">Return to Main Menu</button>
+    </div>
+
+    <div id="dev-modal-overlay" class="hidden-modal">
+        <div class="dev-modal-card cinematic-fade-in">
+            <h2 class="gold-glow-text" style="font-family: 'Cinzel', serif; font-size: 2rem; margin-top: 0; letter-spacing: 1px;">🛠️ DEVELOPER FORGE</h2>
+            <p style="color: #8a90a6; font-size: 0.85rem; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px;">The architects behind the Thullu Arcade System</p>
+            
+            <div class="dev-profile-row">
+                <div class="dev-profile-card premium-glass">
+                    <div class="dev-name">Mahesh Thakur</div>
+                    <div class="dev-email">mahesh.thakur.mnc@gmail.com</div>
+                    <div class="dev-email"></div>
+                </div>
+                <div class="dev-profile-card premium-glass">
+                    <div class="dev-name">Aakash Kushwaha</div>
+                     <div class="dev-email">aakash.kushwaha.cbe@gmail.com</div>
+                    <div class="dev-email"></div>
+                </div>
+            </div>
+
+            <button id="close-dev-modal-btn" class="btn btn-danger" style="margin-top: 25px; max-width: 160px; box-shadow: 0 4px 15px rgba(255, 23, 68, 0.3);">✕ Close Panel</button>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
